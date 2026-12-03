@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="भारत के संविधान का पोर्टल: अनुच्छेद, अनुसूचियाँ और हर बदलाव का इतिहास">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>संविधान पोर्टल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky top bar; left index of parts/schedules; right reading column with article cards and a typed change timeline */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#18213A; --muted:#5A6378; --line:#DCE1EA;
+  --accent:#1D4E9E; --accent-soft:#E3EBF8;
+  --law:#2C7A55; --law-soft:#E1F1E8;
+  --amend:#A8431F; --amend-soft:#F8E6DE;
+  --gone:#8A8F9C;
+  --display:"Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+  --body:"Noto Sans Devanagari", "Mangal", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141F; --surface:#181E2C; --ink:#E6E9F0; --muted:#9AA3B6; --line:#2A3245;
+  --accent:#86AEF0; --accent-soft:#1F2C47; --law:#6CC79A; --law-soft:#183427;
+  --amend:#F09A78; --amend-soft:#3A2219; --gone:#6E7485; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141F; --surface:#181E2C; --ink:#E6E9F0; --muted:#9AA3B6; --line:#2A3245;
+  --accent:#86AEF0; --accent-soft:#1F2C47; --law:#6CC79A; --law-soft:#183427;
+  --amend:#F09A78; --amend-soft:#3A2219; --gone:#6E7485; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1180px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand h1{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0;line-height:1.2}
+.brand span{color:var(--muted);font-size:.8rem}
+.search{flex:1 1 220px;max-width:340px}
+.search input{width:100%;font:inherit;font-size:.95rem;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.85rem;padding:6px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.notice{background:var(--accent-soft);color:var(--ink);font-size:.85rem}
+.notice .wrap{padding-block:8px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;padding-block:24px 64px}
+nav.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;font-size:.92rem}
+nav.index h2{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;font-weight:600}
+nav.index h2:first-child{margin-top:0}
+nav.index a{display:block;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:6px;line-height:1.4}
+nav.index a:hover{background:var(--accent-soft)}
+nav.index a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.index .soon{display:block;padding:4px 10px;color:var(--gone);line-height:1.4}
+main{min-width:0}
+.view-head{margin-bottom:20px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.view-head h2{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.25;margin:2px 0 6px;text-wrap:balance}
+.view-head p{color:var(--muted);margin:0;max-width:65ch}
+.art{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:16px;scroll-margin-top:90px}
+.art.hl{box-shadow:0 0 0 2px var(--accent)}
+.art-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.art-no{font-family:var(--display);font-size:1.6rem;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.art-title{font-weight:600;font-size:1.05rem;margin:0;line-height:1.4;flex:1 1 240px}
+.art-body{max-width:68ch;margin-top:10px}
+.art-body p{margin:0 0 10px}
+.art-body .cl{padding-left:1.6em;text-indent:-1.6em}
+.art-body .sub{padding-left:3.2em;text-indent:-1.6em}
+.art-body .expl{font-size:.94rem;color:var(--muted)}
+.art.repealed .art-no,.art.repealed .art-title{color:var(--gone);text-decoration:line-through}
+.xref{text-decoration:none;border-bottom:1.5px solid currentColor;font-weight:500;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;line-height:1.6;white-space:nowrap}
+.chip.law{background:var(--law-soft);color:var(--law)}
+.chip.amend{background:var(--amend-soft);color:var(--amend)}
+.chip.orig{background:var(--accent-soft);color:var(--accent)}
+.hist{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.hist summary{cursor:pointer;color:var(--muted);font-size:.88rem;font-weight:500}
+.hist ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:.9rem;line-height:1.5}
+.hist time{font-variant-numeric:tabular-nums;color:var(--muted);min-width:5.5em}
+/* schedule */
+.sch-part{margin:28px 0 10px;font-family:var(--display);font-weight:400;font-size:1.35rem}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;color:var(--muted);width:3em}
+td .nm{font-weight:600}
+td .en{color:var(--muted);font-size:.85rem}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--accent-soft)}
+tr.row.hl td{background:var(--accent-soft)}
+tr.detail td{background:var(--bg);font-size:.9rem}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mini li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.mini time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.btn-link{font:inherit;font-size:.85rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+/* timeline */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5.6em;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:24px;padding:10px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:calc(5.6em - 5px);top:18px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2.5px solid var(--law)}
+.tl li.amend::before{border-color:var(--amend)}
+.tl li.orig::before{border-color:var(--accent)}
+.tl .yr{font-family:var(--display);font-size:1.25rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.tl .ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tl .ev h3{margin:0 0 4px;font-size:1rem;line-height:1.45}
+.tl .ev .act{font-size:.85rem;color:var(--muted)}
+.tl .ev p{margin:6px 0 0;font-size:.92rem}
+.tl .ev .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.empty{color:var(--muted);padding:20px 0}
+mark{background:var(--amend-soft);color:inherit;border-radius:3px;padding:0 2px}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:14px 48px}
+  nav.index{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  nav.index h2,nav.index .soon{display:none}
+  nav.index a{white-space:nowrap;border:1px solid var(--line);background:var(--surface)}
+  .view-head h2{font-size:1.6rem}
+  .tl::before{left:3.6em}
+  .tl li{grid-template-columns:3em minmax(0,1fr);gap:20px}
+  .tl li::before{left:calc(3.6em - 5px)}
+  .tl .yr{font-size:1rem}
+  .art{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><h1>संविधान पोर्टल</h1><span>भारत का संविधान · नमूना संस्करण</span></div>
+    <div class="search"><input id="q" type="search" placeholder="खोजें: अनुच्छेद, राज्य, अधिनियम…" aria-label="खोजें"></div>
+    <div class="seg" role="group" aria-label="भाषा">
+      <button id="lang-hi" aria-pressed="true">हिंदी</button>
+      <button id="lang-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<div class="notice"><div class="wrap">यह नमूना है: अभी भाग 1 और पहली अनुसूची जोड़े गए हैं। पाठ को legislative.gov.in की आधिकारिक प्रति से मिलाकर ही उपयोग करें।</div></div>
+
+<div class="wrap layout">
+  <nav class="index" id="nav" aria-label="विषय-सूची">
+    <h2>भाग</h2>
+    <a href="#part-1" data-v="part-1">भाग 1 · संघ और उसका राज्यक्षेत्र</a>
+    <span class="soon">भाग 2 · नागरिकता (जल्द)</span>
+    <span class="soon">भाग 3 · मूल अधिकार (जल्द)</span>
+    <h2>अनुसूचियाँ</h2>
+    <a href="#sch-1" data-v="sch-1">पहली अनुसूची · राज्य और संघ राज्यक्षेत्र</a>
+    <span class="soon">चौथी अनुसूची · राज्यसभा सीटें (जल्द)</span>
+    <h2>इतिहास</h2>
+    <a href="#timeline" data-v="timeline">बदलावों की टाइमलाइन</a>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const S = { lang: 'hi', q: '', filter: 'all', open: null };
+try { const l = localStorage.getItem('sp-lang'); if (l === 'en' || l === 'hi') S.lang = l; } catch (e) {}
+
+// [[target|text]] = clickable cross-reference
+const ARTICLES = [
+ { id:'art-1', no:'1',
+   t:{hi:'संघ का नाम और राज्यक्षेत्र', en:'Name and territory of the Union'},
+   b:{hi:[
+     ['cl','(1) भारत, अर्थात् इंडिया, राज्यों का संघ होगा।'],
+     ['cl','(2) राज्य और उनके राज्यक्षेत्र वे होंगे जो [[sch-1|पहली अनुसूची]] में विनिर्दिष्ट हैं।'],
+     ['cl','(3) भारत के राज्यक्षेत्र में—'],
+     ['sub','(क) [[sch-1:states|राज्यों के राज्यक्षेत्र]],'],
+     ['sub','(ख) [[sch-1|पहली अनुसूची]] में विनिर्दिष्ट [[sch-1:uts|संघ राज्यक्षेत्र]], और'],
+     ['sub','(ग) ऐसे अन्य राज्यक्षेत्र जो अर्जित किए जाएँ,'],
+     ['p','समाविष्ट होंगे।']],
+    en:[
+     ['cl','(1) India, that is Bharat, shall be a Union of States.'],
+     ['cl','(2) The States and the territories thereof shall be as specified in the [[sch-1|First Schedule]].'],
+     ['cl','(3) The territory of India shall comprise—'],
+     ['sub','(a) the [[sch-1:states|territories of the States]];'],
+     ['sub','(b) the [[sch-1:uts|Union territories]] specified in the [[sch-1|First Schedule]]; and'],
+     ['sub','(c) such other territories as may be acquired.']]},
+   hist:[['1950-01-26','orig','मूल पाठ लागू'],['1956-11-01','amend','सातवाँ संशोधन: खंड (3)(ख) में "संघ राज्यक्षेत्र" शब्द आए (पहले भाग C/D राज्य थे)']]},
+ { id:'art-2', no:'2',
+   t:{hi:'नए राज्यों का प्रवेश या स्थापना', en:'Admission or establishment of new States'},
+   b:{hi:[['p','संसद, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकेगी।']],
+      en:[['p','Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit.']]},
+   hist:[['1950-01-26','orig','मूल पाठ लागू, तब से अपरिवर्तित']]},
+ { id:'art-2a', no:'2क', repealed:true,
+   t:{hi:'[सिक्किम का संघ के साथ सहयुक्त किया जाना]', en:'[Sikkim to be associated with the Union]'},
+   b:{hi:[['expl','पैंतीसवें संशोधन (1974) द्वारा जोड़ा गया और छत्तीसवें संशोधन (1975) द्वारा हटा दिया गया, जब सिक्किम पूर्ण राज्य बना। देखें [[sch-1:sikkim|पहली अनुसूची में सिक्किम]]।']],
+      en:[['expl','Inserted by the Constitution (Thirty-fifth Amendment) Act, 1974 and repealed by the Thirty-sixth Amendment Act, 1975, when Sikkim became a full State. See [[sch-1:sikkim|Sikkim in the First Schedule]].']]},
+   hist:[['1975-03-01','amend','35वाँ संशोधन: अनुच्छेद 2क जोड़ा गया, सिक्किम "सहयुक्त राज्य"'],['1975-04-26','amend','36वाँ संशोधन: अनुच्छेद 2क हटाया गया']]},
+ { id:'art-3', no:'3',
+   t:{hi:'नए राज्यों का निर्माण और वर्तमान राज्यों के क्षेत्रों, सीमाओं या नामों में परिवर्तन', en:'Formation of new States and alteration of areas, boundaries or names of existing States'},
+   b:{hi:[
+     ['p','संसद, विधि द्वारा—'],
+     ['sub','(क) किसी राज्य में से उसका राज्यक्षेत्र अलग करके अथवा दो या अधिक राज्यों को या राज्यों के भागों को मिलाकर अथवा किसी राज्यक्षेत्र को किसी राज्य के भाग के साथ मिलाकर नए राज्य का निर्माण कर सकेगी;'],
+     ['sub','(ख) किसी राज्य का क्षेत्र बढ़ा सकेगी;'],
+     ['sub','(ग) किसी राज्य का क्षेत्र घटा सकेगी;'],
+     ['sub','(घ) किसी राज्य की सीमाओं में परिवर्तन कर सकेगी;'],
+     ['sub','(ङ) किसी राज्य के नाम में परिवर्तन कर सकेगी:'],
+     ['p','परंतु इस प्रयोजन के लिए कोई विधेयक राष्ट्रपति की सिफारिश के बिना और जहाँ विधेयक में अंतर्विष्ट प्रस्थापना का प्रभाव राज्यों में से किसी के क्षेत्र, सीमाओं या नाम पर पड़ता है वहाँ जब तक उस राज्य के विधान-मंडल द्वारा उस पर अपने विचार, ऐसी अवधि के भीतर जो निर्देश में विनिर्दिष्ट की जाए या ऐसी अतिरिक्त अवधि के भीतर जो राष्ट्रपति द्वारा अनुज्ञात की जाए, प्रकट किए जाने के लिए वह विधेयक राष्ट्रपति द्वारा उसे निर्देशित नहीं कर दिया गया है और इस प्रकार विनिर्दिष्ट या अनुज्ञात अवधि समाप्त नहीं हो गई है, संसद के किसी सदन में पुरःस्थापित नहीं किया जाएगा।'],
+     ['expl','स्पष्टीकरण 1—इस अनुच्छेद के खंड (क) से खंड (ङ) में, "राज्य" के अंतर्गत संघ राज्यक्षेत्र है, किंतु परंतुक में "राज्य" के अंतर्गत संघ राज्यक्षेत्र नहीं है।'],
+     ['expl','स्पष्टीकरण 2—खंड (क) द्वारा संसद को प्रदत्त शक्ति के अंतर्गत किसी राज्य या संघ राज्यक्षेत्र के किसी भाग को किसी अन्य राज्य या संघ राज्यक्षेत्र के साथ मिलाकर नए राज्य या संघ राज्यक्षेत्र का निर्माण करना है।']],
+    en:[
+     ['p','Parliament may by law—'],
+     ['sub','(a) form a new State by separation of territory from any State or by uniting two or more States or parts of States or by uniting any territory to a part of any State;'],
+     ['sub','(b) increase the area of any State;'],
+     ['sub','(c) diminish the area of any State;'],
+     ['sub','(d) alter the boundaries of any State;'],
+     ['sub','(e) alter the name of any State:'],
+     ['p','Provided that no Bill for the purpose shall be introduced in either House of Parliament except on the recommendation of the President and unless, where the proposal contained in the Bill affects the area, boundaries or name of any of the States, the Bill has been referred by the President to the Legislature of that State for expressing its views thereon within such period as may be specified in the reference or within such further period as the President may allow and the period so specified or allowed has expired.'],
+     ['expl','Explanation I.—In this article, in clauses (a) to (e), "State" includes a Union territory, but in the proviso, "State" does not include a Union territory.'],
+     ['expl','Explanation II.—The power conferred on Parliament by clause (a) includes the power to form a new State or Union territory by uniting a part of any State or Union territory to any other State or Union territory.']]},
+   hist:[['1950-01-26','orig','मूल पाठ लागू'],['1955-12-24','amend','पाँचवाँ संशोधन: परंतुक बदला गया, राज्य विधान-मंडल को राय देने की समय-सीमा जोड़ी गई'],['1966-08-27','amend','अठारहवाँ संशोधन: स्पष्टीकरण 1 और 2 जोड़े गए']]},
+ { id:'art-4', no:'4',
+   t:{hi:'पहली अनुसूची और चौथी अनुसूची के संशोधन तथा अनुपूरक, आनुषंगिक और पारिणामिक विषयों का उपबंध करने के लिए अनुच्छेद 2 और अनुच्छेद 3 के अधीन बनाई गई विधियाँ', en:'Laws made under articles 2 and 3 to provide for the amendment of the First and the Fourth Schedules and supplemental, incidental and consequential matters'},
+   b:{hi:[
+     ['cl','(1) [[art-2|अनुच्छेद 2]] या [[art-3|अनुच्छेद 3]] में निर्दिष्ट किसी विधि में [[sch-1|पहली अनुसूची]] और चौथी अनुसूची के संशोधन के लिए ऐसे उपबंध अंतर्विष्ट होंगे जो उस विधि के उपबंधों को प्रभावी करने के लिए आवश्यक हों तथा ऐसे अनुपूरक, आनुषंगिक और पारिणामिक उपबंध भी (जिनके अंतर्गत ऐसी विधि से प्रभावित राज्य या राज्यों के संसद में और विधान-मंडल या विधान-मंडलों में प्रतिनिधित्व के बारे में उपबंध हैं) अंतर्विष्ट हो सकेंगे जिन्हें संसद आवश्यक समझे।'],
+     ['cl','(2) पूर्वोक्त प्रकार की कोई विधि अनुच्छेद 368 के प्रयोजनों के लिए इस संविधान का संशोधन नहीं समझी जाएगी।'],
+     ['expl','सरल अर्थ: इसी खंड (2) के कारण नया राज्य बनाने या नाम बदलने वाला कानून साधारण बहुमत से पास होता है और [[sch-1|पहली अनुसूची]] बदल देता है। ऐसे सभी बदलाव [[timeline:law|टाइमलाइन]] में हरे रंग से दिखते हैं।']],
+    en:[
+     ['cl','(1) Any law referred to in [[art-2|article 2]] or [[art-3|article 3]] shall contain such provisions for the amendment of the [[sch-1|First Schedule]] and the Fourth Schedule as may be necessary to give effect to the provisions of the law and may also contain such supplemental, incidental and consequential provisions (including provisions as to representation in Parliament and in the Legislature or Legislatures of the State or States affected by such law) as Parliament may deem necessary.'],
+     ['cl','(2) No such law as aforesaid shall be deemed to be an amendment of this Constitution for the purposes of article 368.'],
+     ['expl','In plain words: because of clause (2), a law creating or renaming a State passes by simple majority and still changes the [[sch-1|First Schedule]]. All such changes appear in green on the [[timeline:law|timeline]].']]},
+   hist:[['1950-01-26','orig','मूल पाठ लागू, तब से अपरिवर्तित']]}
+];
+
+// key, hi, en, since (year), events tags
+const STATES = [
+ ['ap','आंध्र प्रदेश','Andhra Pradesh','1953',['andhra','sr56','telangana']],
+ ['assam','असम','Assam','1950',['ne71','lba']],
+ ['bihar','बिहार','Bihar','1950',['jh']],
+ ['gujarat','गुजरात','Gujarat','1960',['bombay']],
+ ['kerala','केरल','Kerala','1956',['sr56']],
+ ['mp','मध्य प्रदेश','Madhya Pradesh','1950',['sr56','cg']],
+ ['tn','तमिलनाडु','Tamil Nadu','1950',['tn']],
+ ['mh','महाराष्ट्र','Maharashtra','1960',['bombay']],
+ ['ka','कर्नाटक','Karnataka','1950',['sr56','ka']],
+ ['od','ओडिशा','Odisha','1950',['od']],
+ ['pb','पंजाब','Punjab','1950',['pb66']],
+ ['rj','राजस्थान','Rajasthan','1950',['sr56']],
+ ['up','उत्तर प्रदेश','Uttar Pradesh','1950',['uk']],
+ ['wb','पश्चिम बंगाल','West Bengal','1950',['lba']],
+ ['nl','नागालैंड','Nagaland','1963',['nl']],
+ ['hr','हरियाणा','Haryana','1966',['pb66']],
+ ['hp','हिमाचल प्रदेश','Himachal Pradesh','1971',['hp']],
+ ['mn','मणिपुर','Manipur','1972',['ne71']],
+ ['tr','त्रिपुरा','Tripura','1972',['ne71','lba']],
+ ['ml','मेघालय','Meghalaya','1972',['ne71','lba']],
+ ['sikkim','सिक्किम','Sikkim','1975',['sk35','sk36']],
+ ['mz','मिज़ोरम','Mizoram','1987',['mz']],
+ ['ar','अरुणाचल प्रदेश','Arunachal Pradesh','1987',['ar']],
+ ['goa','गोवा','Goa','1987',['goa']],
+ ['cg','छत्तीसगढ़','Chhattisgarh','2000',['cg']],
+ ['uk','उत्तराखंड','Uttarakhand','2000',['uk','uk07']],
+ ['jh','झारखंड','Jharkhand','2000',['jh']],
+ ['tg','तेलंगाना','Telangana','2014',['telangana']]
+];
+const UTS = [
+ ['dl','दिल्ली','Delhi','1956',['sr56']],
+ ['an','अंडमान और निकोबार द्वीप','Andaman and Nicobar Islands','1956',['sr56']],
+ ['ld','लक्षद्वीप','Lakshadweep','1956',['sr56']],
+ ['dnhdd','दादरा और नगर हवेली और दमण और दीव','Dadra and Nagar Haveli and Daman and Diu','2020',['dnh']],
+ ['py','पुदुचेरी','Puducherry','1962',['py']],
+ ['ch','चंडीगढ़','Chandigarh','1966',['pb66']],
+ ['jk','जम्मू-कश्मीर','Jammu and Kashmir','2019',['jk']],
+ ['la','लद्दाख','Ladakh','2019',['jk']]
+];
+
+// id, date, type, title hi, title en, act, note hi
+const EVENTS = [
+ ['orig','1950-01-26','orig','संविधान लागू: भाग A, B, C, D राज्यों की मूल पहली अनुसूची','Constitution commences: original First Schedule with Part A, B, C, D States','भारत का संविधान','राज्य चार श्रेणियों में बँटे थे।'],
+ ['andhra','1953-10-01','law','मद्रास से अलग होकर आंध्र राज्य बना','Andhra State formed out of Madras','आंध्र राज्य अधिनियम, 1953','भाषा के आधार पर बना पहला राज्य।'],
+ ['sr56','1956-11-01','amend','राज्यों का पुनर्गठन, A/B/C/D श्रेणियाँ खत्म, "संघ राज्यक्षेत्र" बने','States reorganised; A/B/C/D categories abolished; Union territories created','राज्य पुनर्गठन अधिनियम, 1956 + सातवाँ संविधान संशोधन','सीमाएँ साधारण कानून से बदलीं, लेकिन अनुसूची का ढाँचा बदलने के लिए संविधान संशोधन लगा। इसलिए दोनों रास्ते साथ चले।'],
+ ['bombay','1960-05-01','law','बंबई राज्य बँटकर गुजरात और महाराष्ट्र बने','Bombay split into Gujarat and Maharashtra','बंबई पुनर्गठन अधिनियम, 1960',''],
+ ['py','1962-08-16','amend','पुदुचेरी भारत का संघ राज्यक्षेत्र बना','Puducherry becomes a Union territory','चौदहवाँ संविधान संशोधन, 1962','फ्रांस से मिला क्षेत्र। नाम "पांडिचेरी" से "पुदुचेरी" 2006 के अधिनियम से हुआ।'],
+ ['nl','1963-12-01','law','नागालैंड राज्य बना','Nagaland becomes a State','नागालैंड राज्य अधिनियम, 1962',''],
+ ['pb66','1966-11-01','law','पंजाब से हरियाणा अलग, चंडीगढ़ संघ राज्यक्षेत्र बना','Haryana carved out of Punjab; Chandigarh becomes a Union territory','पंजाब पुनर्गठन अधिनियम, 1966',''],
+ ['tn','1969-01-14','law','मद्रास राज्य का नाम तमिलनाडु हुआ','Madras State renamed Tamil Nadu','मद्रास राज्य (नाम परिवर्तन) अधिनियम, 1968','अनुच्छेद 3(ङ) के तहत नाम परिवर्तन।'],
+ ['hp','1971-01-25','law','हिमाचल प्रदेश पूर्ण राज्य बना','Himachal Pradesh becomes a State','हिमाचल प्रदेश राज्य अधिनियम, 1970',''],
+ ['ne71','1972-01-21','law','मणिपुर, त्रिपुरा और मेघालय राज्य बने','Manipur, Tripura and Meghalaya become States','पूर्वोत्तर क्षेत्र (पुनर्गठन) अधिनियम, 1971',''],
+ ['ka','1973-11-01','law','मैसूर राज्य का नाम कर्नाटक हुआ','Mysore renamed Karnataka','मैसूर राज्य (नाम परिवर्तन) अधिनियम, 1973',''],
+ ['sk35','1975-03-01','amend','सिक्किम "सहयुक्त राज्य" बना (अनुच्छेद 2क)','Sikkim becomes an "associate State" (art. 2A)','पैंतीसवाँ संविधान संशोधन, 1974','इसके लिए [[art-2a|अनुच्छेद 2क]] जोड़ा गया।'],
+ ['sk36','1975-04-26','amend','सिक्किम पूर्ण राज्य बना, अनुच्छेद 2क हटा','Sikkim becomes a full State; art. 2A repealed','छत्तीसवाँ संविधान संशोधन, 1975','यह बदलाव संविधान संशोधन से हुआ, साधारण कानून से नहीं।'],
+ ['mz','1987-02-20','law','मिज़ोरम राज्य बना','Mizoram becomes a State','मिज़ोरम राज्य अधिनियम, 1986',''],
+ ['ar','1987-02-20','law','अरुणाचल प्रदेश राज्य बना','Arunachal Pradesh becomes a State','अरुणाचल प्रदेश राज्य अधिनियम, 1986',''],
+ ['goa','1987-05-30','law','गोवा राज्य बना, दमण और दीव संघ राज्यक्षेत्र रहे','Goa becomes a State; Daman and Diu remain a UT','गोवा, दमण और दीव पुनर्गठन अधिनियम, 1987',''],
+ ['cg','2000-11-01','law','मध्य प्रदेश से छत्तीसगढ़ अलग','Chhattisgarh carved out of Madhya Pradesh','मध्य प्रदेश पुनर्गठन अधिनियम, 2000',''],
+ ['uk','2000-11-09','law','उत्तर प्रदेश से उत्तरांचल अलग','Uttaranchal carved out of Uttar Pradesh','उत्तर प्रदेश पुनर्गठन अधिनियम, 2000',''],
+ ['jh','2000-11-15','law','बिहार से झारखंड अलग','Jharkhand carved out of Bihar','बिहार पुनर्गठन अधिनियम, 2000',''],
+ ['uk07','2007-01-01','law','उत्तरांचल का नाम उत्तराखंड हुआ','Uttaranchal renamed Uttarakhand','उत्तरांचल (नाम परिवर्तन) अधिनियम, 2006',''],
+ ['od','2011-11-01','law','उड़ीसा का नाम ओडिशा हुआ','Orissa renamed Odisha','उड़ीसा (नाम परिवर्तन) अधिनियम, 2011',''],
+ ['telangana','2014-06-02','law','आंध्र प्रदेश से तेलंगाना अलग','Telangana carved out of Andhra Pradesh','आंध्र प्रदेश पुनर्गठन अधिनियम, 2014',''],
+ ['lba','2015-07-31','amend','बांग्लादेश के साथ भूमि सीमा समझौता: असम, पश्चिम बंगाल, मेघालय, त्रिपुरा के क्षेत्र बदले','Land Boundary Agreement with Bangladesh alters territories of Assam, West Bengal, Meghalaya, Tripura','सौवाँ संविधान संशोधन, 2015','दूसरे देश को भूमि देने के लिए अनुच्छेद 3 काफ़ी नहीं है, इसलिए संविधान संशोधन लगा।'],
+ ['jk','2019-10-31','law','जम्मू-कश्मीर राज्य दो संघ राज्यक्षेत्रों में बदला: जम्मू-कश्मीर और लद्दाख','J&K State reorganised into two UTs: Jammu and Kashmir, and Ladakh','जम्मू-कश्मीर पुनर्गठन अधिनियम, 2019','राज्यों की सूची से एक प्रविष्टि हटी, संघ राज्यक्षेत्रों में दो जुड़ीं।'],
+ ['dnh','2020-01-26','law','दादरा और नगर हवेली तथा दमण और दीव मिलकर एक संघ राज्यक्षेत्र बने','Dadra and Nagar Haveli merged with Daman and Diu','दादरा और नगर हवेली और दमण और दीव (संघ राज्यक्षेत्रों का विलय) अधिनियम, 2019','']
+];
+const EV = Object.fromEntries(EVENTS.map(e => [e[0], e]));
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hlq(s){ if(!S.q) return s; const re=new RegExp('('+S.q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); return s.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,'<mark>$1</mark>')); }
+function rich(s){ return esc(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,t,txt)=>`<a class="xref" href="#${t.split(':')[0]}" data-go="${t}">${txt}</a>`); }
+const typeChip = t => t==='law' ? `<span class="chip law">${S.lang==='hi'?'साधारण कानून · अनु. 3/4':'Ordinary law · Art. 3/4'}</span>`
+  : t==='amend' ? `<span class="chip amend">${S.lang==='hi'?'संविधान संशोधन · अनु. 368':'Constitutional amendment · Art. 368'}</span>`
+  : `<span class="chip orig">${S.lang==='hi'?'मूल संविधान':'Original text'}</span>`;
+const fmtDate = d => { const [y,m,dd]=d.split('-'); return `${+dd}.${+m}.${y}`; };
+const L = (hi,en) => S.lang==='hi'?hi:en;
+
+function viewPart(){
+  const q=S.q.toLowerCase();
+  const list=ARTICLES.filter(a=>!q||(a.no+a.t.hi+a.t.en+a.b.hi.map(x=>x[1]).join(' ')+a.b.en.map(x=>x[1]).join(' ')).toLowerCase().includes(q));
+  return `<div class="view-head"><div class="eyebrow">${L('भाग 1','Part I')}</div>
+   <h2>${L('संघ और उसका राज्यक्षेत्र','The Union and its Territory')}</h2>
+   <p>${L('अनुच्छेद 1 से 4। नीले रेखांकित शब्दों पर क्लिक करें, सीधे संबंधित अनुसूची या अनुच्छेद पर पहुँचेंगे।','Articles 1 to 4. Click any underlined term to jump to the schedule or article it refers to.')}</p></div>`
+  + (list.length?list.map(a=>`<article class="art${a.repealed?' repealed':''}" id="${a.id}">
+     <div class="art-head"><span class="art-no">${L('अनु.','Art.')} ${a.no}</span><h3 class="art-title">${hlq(esc(a.t[S.lang]))}</h3></div>
+     <div class="art-body">${a.b[S.lang].map(([k,t])=>`<p class="${k}">${hlq(rich(t))}</p>`).join('')}</div>
+     <details class="hist"><summary>${L('इस अनुच्छेद का इतिहास','History of this article')} (${a.hist.length})</summary>
+      <ul>${a.hist.map(h=>`<li><time>${fmtDate(h[0])}</time><span>${typeChip(h[1])} ${esc(h[2])}</span></li>`).join('')}</ul></details>
+    </article>`).join(''):`<p class="empty">${L('इस भाग में कुछ नहीं मिला।','Nothing found in this Part.')}</p>`);
+}
+
+function rows(arr){
+  const q=S.q.toLowerCase();
+  const list=arr.filter(r=>!q||(r[1]+r[2]+r[4].map(t=>EV[t][3]+EV[t][5]).join(' ')).toLowerCase().includes(q));
+  if(!list.length) return `<tr><td colspan="3" class="empty">${L('कुछ नहीं मिला','No match')}</td></tr>`;
+  return list.map(r=>{
+    const i=arr.indexOf(r)+1, open=S.open===r[0];
+    return `<tr class="row${open?' hl':''}" id="row-${r[0]}" data-row="${r[0]}" tabindex="0" aria-expanded="${open}">
+      <td class="n">${i}.</td>
+      <td><div class="nm">${hlq(esc(S.lang==='hi'?r[1]:r[2]))}</div><div class="en">${esc(S.lang==='hi'?r[2]:r[1])}</div></td>
+      <td>${L('सूची में','Listed since')} ${r[3]} · <span class="btn-link">${L('बदलाव देखें','See changes')} (${r[4].length})</span></td></tr>`
+     + (open?`<tr class="detail"><td></td><td colspan="2"><ul class="mini">${r[4].map(t=>{const e=EV[t];return `<li><time>${fmtDate(e[1])}</time>${typeChip(e[2])}<span>${esc(S.lang==='hi'?e[3]:e[4])} · <em>${esc(e[5])}</em></span></li>`}).join('')}</ul>
+       <p style="margin:8px 0 0"><a class="xref" href="#timeline" data-go="timeline">${L('पूरी टाइमलाइन देखें','Open full timeline')}</a></p></td></tr>`:'');
+  }).join('');
+}
+function viewSch(){
+  const head=`<tr><th>${L('क्रम','No.')}</th><th>${L('नाम','Name')}</th><th>${L('स्थिति','Status')}</th></tr>`;
+  return `<div class="view-head"><div class="eyebrow">${L('पहली अनुसूची · अनुच्छेद 1 और 4','First Schedule · Articles 1 and 4')}</div>
+   <h2>${L('राज्य और संघ राज्यक्षेत्र','The States and the Union Territories')}</h2>
+   <p>${L('यह अनुसूची ज़्यादातर साधारण कानून से बदलती है, क्योंकि ','This schedule usually changes by ordinary law, because ')}<a class="xref" href="#art-4" data-go="art-4">${L('अनुच्छेद 4(2)','Article 4(2)')}</a>${L(' ऐसे कानून को संविधान संशोधन नहीं मानता। किसी पंक्ति पर क्लिक करके उसका इतिहास खोलें।',' says such a law is not an amendment of the Constitution. Click a row to see its history.')}</p></div>
+   <div class="legend">${typeChip('law')} ${typeChip('amend')}</div>
+   <h3 class="sch-part" id="sch-states">I. ${L('राज्य','The States')} <span class="chip orig">${STATES.length}</span></h3>
+   <div class="tbl-wrap"><table>${head}${rows(STATES)}</table></div>
+   <h3 class="sch-part" id="sch-uts">II. ${L('संघ राज्यक्षेत्र','The Union Territories')} <span class="chip orig">${UTS.length}</span></h3>
+   <div class="tbl-wrap"><table>${head}${rows(UTS)}</table></div>
+   <p class="expl" style="color:var(--muted);font-size:.85rem;margin-top:12px">${L('आधिकारिक अनुसूची में हर राज्य के क्षेत्र का कानूनी विवरण भी है (किस अधिनियम की किस धारा के अनुसार)। नमूने में वह अभी नहीं जोड़ा गया है।','The official schedule also gives the legal description of each territory. That detail is not in this sample yet.')}</p>`;
+}
+
+function viewTl(){
+  const q=S.q.toLowerCase();
+  const list=EVENTS.filter(e=>(S.filter==='all'||e[2]===S.filter||e[2]==='orig')&&(!q||(e[3]+e[4]+e[5]+e[6]).toLowerCase().includes(q)));
+  const f=(k,hi,en)=>`<button data-f="${k}" aria-pressed="${S.filter===k}">${L(hi,en)}</button>`;
+  return `<div class="view-head"><div class="eyebrow">${L('पहली अनुसूची का इतिहास','History of the First Schedule')}</div>
+   <h2>${L('बदलावों की टाइमलाइन','Timeline of changes')}</h2>
+   <p>${L('हर बदलाव के साथ लिखा है कि वह किस रास्ते से हुआ: संसद का साधारण कानून या विशेष बहुमत वाला संविधान संशोधन।','Each change shows how it was made: an ordinary law of Parliament, or a constitutional amendment by special majority.')}</p></div>
+   <div class="filters">${f('all','सभी','All')}${f('law','केवल साधारण कानून','Ordinary laws only')}${f('amend','केवल संविधान संशोधन','Amendments only')}</div>
+   ${list.length?`<ol class="tl">${list.map(e=>{
+     const touched=[...STATES,...UTS].filter(r=>r[4].includes(e[0]));
+     return `<li class="${e[2]}" id="ev-${e[0]}"><div class="yr">${e[1].slice(0,4)}</div><div class="ev">
+       <h3>${hlq(esc(S.lang==='hi'?e[3]:e[4]))}</h3>
+       <div class="act">${fmtDate(e[1])} · ${hlq(esc(e[5]))}</div>
+       ${e[6]&&S.lang==='hi'?`<p>${hlq(rich(e[6]))}</p>`:''}
+       <div class="tags">${typeChip(e[2])}${touched.map(r=>`<a class="xref chip orig" href="#sch-1" data-go="sch-1:${r[0]}" style="border:0">${esc(S.lang==='hi'?r[1]:r[2])}</a>`).join('')}</div>
+     </div></li>`}).join('')}</ol>`:`<p class="empty">${L('कुछ नहीं मिला।','Nothing found.')}</p>`}`;
+}
+
+let view='part-1';
+function render(target){
+  const main=$('#main');
+  main.innerHTML = view==='sch-1'?viewSch():view==='timeline'?viewTl():viewPart();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  document.documentElement.lang=S.lang;
+  if(target){ const el=document.getElementById(target); if(el){ el.scrollIntoView({block:'start'}); if(el.classList.contains('art')){el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600);} } }
+}
+function route(){
+  const h=location.hash.slice(1)||'part-1';
+  if(h.startsWith('art-')){view='part-1';render(h);return;}
+  view=['sch-1','timeline','part-1'].includes(h)?h:'part-1';
+  render(); window.scrollTo(0,0);
+}
+function go(spec){
+  const [t,sub]=spec.split(':');
+  if(t==='timeline'){ if(sub) S.filter=sub; if(location.hash!=='#timeline') location.hash='timeline'; else render(); window.scrollTo(0,0); return; }
+  if(t==='sch-1'){
+    if(location.hash!=='#sch-1'){ history.replaceState(null,'','#sch-1'); }
+    view='sch-1';
+    if(sub==='states'||sub==='uts'){ S.open=null; render('sch-'+sub); }
+    else if(sub){ S.open=sub; render('row-'+sub); }
+    else { render(); window.scrollTo(0,0); }
+    return;
+  }
+  if(t.startsWith('art-')){ history.replaceState(null,'','#'+t); view='part-1'; render(t); return; }
+  location.hash=t;
+}
+document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-go]'); if(x){ e.preventDefault(); go(x.dataset.go); return; }
+  const r=e.target.closest('tr.row'); if(r){ S.open=S.open===r.dataset.row?null:r.dataset.row; render(); const el=document.getElementById('row-'+r.dataset.row); el&&el.focus({preventScroll:true}); return; }
+  const f=e.target.closest('[data-f]'); if(f){ S.filter=f.dataset.f; render(); }
+});
+document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.row')){ e.preventDefault(); e.target.click(); } });
+window.addEventListener('hashchange',route);
+$('#q').addEventListener('input',e=>{ S.q=e.target.value.trim(); render(); });
+function setLang(l){ S.lang=l; $('#lang-hi').setAttribute('aria-pressed',l==='hi'); $('#lang-en').setAttribute('aria-pressed',l==='en'); try{localStorage.setItem('sp-lang',l)}catch(e){} render(); }
+$('#lang-hi').onclick=()=>setLang('hi'); $('#lang-en').onclick=()=>setLang('en');
+setLang(S.lang); route();
+</script>
+</body>
+</html>
