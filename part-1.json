@@ -1,0 +1,326 @@
+{
+ "id": "part-1",
+ "kind": "part",
+ "source": {
+  "hi": "भारत का संविधान (द्विभाषी संस्करण), विधायी विभाग, 1 मई 2026 को यथाविद्यमान",
+  "en": "The Constitution of India (Diglot edition), Legislative Department, as on 1 May 2026"
+ },
+ "label": {
+  "hi": "भाग 1",
+  "en": "Part I"
+ },
+ "title": {
+  "hi": "संघ और उसका राज्यक्षेत्र",
+  "en": "The Union and its Territory"
+ },
+ "articles": [
+  {
+   "id": "art-1",
+   "no": {
+    "hi": "1",
+    "en": "1"
+   },
+   "title": {
+    "hi": "संघ का नाम और राज्यक्षेत्र",
+    "en": "Name and territory of the Union"
+   },
+   "body": {
+    "hi": [
+     [
+      "cl",
+      "(1) भारत, अर्थात् इंडिया, राज्यों का संघ होगा ।"
+     ],
+     [
+      "cl",
+      "{1}[(2) राज्य और उनके राज्यक्षेत्र वे होंगे जो [[sch-1|पहली अनुसूची]] में विनिर्दिष्ट हैं ।]"
+     ],
+     [
+      "cl",
+      "(3) भारत के राज्यक्षेत्र में,–"
+     ],
+     [
+      "sub",
+      "(क) [[sch-1:states|राज्यों के राज्यक्षेत्र]];"
+     ],
+     [
+      "sub",
+      "{2}[(ख) [[sch-1|पहली अनुसूची]] में विनिर्दिष्ट [[sch-1:uts|संघ राज्यक्षेत्र]]; और]"
+     ],
+     [
+      "sub",
+      "(ग) ऐसे अन्य राज्यक्षेत्र जो अर्जित किए जाएं,"
+     ],
+     [
+      "p",
+      "समाविष्ट होंगे ।"
+     ]
+    ],
+    "en": [
+     [
+      "cl",
+      "(1) India, that is Bharat, shall be a Union of States."
+     ],
+     [
+      "cl",
+      "{1}[(2) The States and the territories thereof shall be as specified in the [[sch-1|First Schedule]].]"
+     ],
+     [
+      "cl",
+      "(3) The territory of India shall comprise—"
+     ],
+     [
+      "sub",
+      "(a) the [[sch-1:states|territories of the States]];"
+     ],
+     [
+      "sub",
+      "{2}[(b) the [[sch-1:uts|Union territories]] specified in the [[sch-1|First Schedule]]; and]"
+     ],
+     [
+      "sub",
+      "(c) such other territories as may be acquired."
+     ]
+    ]
+   },
+   "notes": {
+    "hi": [
+     "संविधान (सातवां संशोधन) अधिनियम, 1956 की धारा 2 द्वारा (1-11-1956 से) खंड (2) के स्थान पर प्रतिस्थापित ।",
+     "संविधान (सातवां संशोधन) अधिनियम, 1956 की धारा 2 द्वारा (1-11-1956 से) उपखंड (ख) के स्थान पर प्रतिस्थापित ।"
+    ],
+    "en": [
+     "Subs. by the Constitution (Seventh Amendment) Act, 1956, s. 2, for cl. (2) (w.e.f. 1-11-1956).",
+     "Subs. by s. 2 ibid. for sub-clause (b) (w.e.f. 1-11-1956)."
+    ]
+   },
+   "hist": [
+    "c1950",
+    "sr56"
+   ]
+  },
+  {
+   "id": "art-2",
+   "no": {
+    "hi": "2",
+    "en": "2"
+   },
+   "title": {
+    "hi": "नए राज्यों का प्रवेश या स्थापना",
+    "en": "Admission or establishment of new States"
+   },
+   "body": {
+    "hi": [
+     [
+      "p",
+      "संसद्, विधि द्वारा, ऐसे निबंधनों और शर्तों पर, जो वह ठीक समझे, संघ में नए राज्यों का प्रवेश या उनकी स्थापना कर सकेगी ।"
+     ]
+    ],
+    "en": [
+     [
+      "p",
+      "Parliament may by law admit into the Union, or establish, new States on such terms and conditions as it thinks fit."
+     ]
+    ]
+   },
+   "hist": [
+    "c1950"
+   ]
+  },
+  {
+   "id": "art-2a",
+   "no": {
+    "hi": "2क",
+    "en": "2A"
+   },
+   "omitted": true,
+   "title": {
+    "hi": "[सिक्किम का संघ के साथ सहयुक्त किया जाना ।]",
+    "en": "[Sikkim to be associated with the Union.]"
+   },
+   "body": {
+    "hi": [
+     [
+      "p",
+      "{1}[संविधान (छत्तीसवां संशोधन) अधिनियम, 1975 की धारा 5 द्वारा (26-4-1975 से) लोप किया गया ।]"
+     ],
+     [
+      "expl",
+      "सरल अर्थ: सिक्किम पूर्ण राज्य बनने के बाद इस अनुच्छेद की ज़रूरत नहीं रही। देखें [[sch-1:sikkim|पहली अनुसूची में सिक्किम]]।"
+     ]
+    ],
+    "en": [
+     [
+      "p",
+      "{1}[Omitted by the Constitution (Thirty-sixth Amendment) Act, 1975, s. 5 (w.e.f. 26-4-1975).]"
+     ],
+     [
+      "expl",
+      "In plain words: once Sikkim became a full State this article was no longer needed. See [[sch-1:sikkim|Sikkim in the First Schedule]]."
+     ]
+    ]
+   },
+   "notes": {
+    "hi": [
+     "संविधान (पैंतीसवां संशोधन) अधिनियम, 1974 की धारा 2 द्वारा (1-3-1975 से) अंतःस्थापित ।"
+    ],
+    "en": [
+     "Ins. by the Constitution (Thirty-fifth Amendment) Act, 1974, s. 2 (w.e.f. 1-3-1975)."
+    ]
+   },
+   "hist": [
+    "am35",
+    "am36"
+   ]
+  },
+  {
+   "id": "art-3",
+   "no": {
+    "hi": "3",
+    "en": "3"
+   },
+   "title": {
+    "hi": "नए राज्यों का निर्माण और वर्तमान राज्यों के क्षेत्रों, सीमाओं या नामों में परिवर्तन",
+    "en": "Formation of new States and alteration of areas, boundaries or names of existing States"
+   },
+   "body": {
+    "hi": [
+     [
+      "p",
+      "संसद्, विधि द्वारा–"
+     ],
+     [
+      "sub",
+      "(क) किसी राज्य में से उसका राज्यक्षेत्र अलग करके अथवा दो या अधिक राज्यों को या राज्यों के भागों को मिलाकर अथवा किसी राज्यक्षेत्र को किसी राज्य के भाग के साथ मिलाकर नए राज्य का निर्माण कर सकेगी;"
+     ],
+     [
+      "sub",
+      "(ख) किसी राज्य का क्षेत्र बढ़ा सकेगी;"
+     ],
+     [
+      "sub",
+      "(ग) किसी राज्य का क्षेत्र घटा सकेगी;"
+     ],
+     [
+      "sub",
+      "(घ) किसी राज्य की सीमाओं में परिवर्तन कर सकेगी;"
+     ],
+     [
+      "sub",
+      "(ङ) किसी राज्य के नाम में परिवर्तन कर सकेगी:"
+     ],
+     [
+      "p",
+      "{1}[परंतु इस प्रयोजन के लिए कोई विधेयक राष्ट्रपति की सिफारिश के बिना और जहां विधेयक में अंतर्विष्ट प्रस्थापना का प्रभाव {2}*** राज्यों में से किसी के क्षेत्र, सीमाओं या नाम पर पड़ता है वहां जब तक उस राज्य के विधान-मंडल द्वारा उस पर अपने विचार, ऐसी अवधि के भीतर जो निर्देश में विनिर्दिष्ट की जाए या ऐसी अतिरिक्त अवधि के भीतर जो राष्ट्रपति द्वारा अनुज्ञात की जाए, प्रकट किए जाने के लिए वह विधेयक राष्ट्रपति द्वारा उसे निर्देशित नहीं कर दिया गया है और इस प्रकार विनिर्दिष्ट या अनुज्ञात अवधि समाप्त नहीं हो गई है, संसद् के किसी सदन में पुरःस्थापित नहीं किया जाएगा ।]"
+     ],
+     [
+      "expl",
+      "{3}[स्पष्टीकरण 1–इस अनुच्छेद के खंड (क) से खंड (ङ) में, \"राज्य\" के अंतर्गत संघ राज्यक्षेत्र है, किंतु परंतुक में \"राज्य\" के अंतर्गत संघ राज्यक्षेत्र नहीं है ।"
+     ],
+     [
+      "expl",
+      "स्पष्टीकरण 2–खंड (क) द्वारा संसद् को प्रदत्त शक्ति के अंतर्गत किसी राज्य या संघ राज्यक्षेत्र के किसी भाग को किसी अन्य राज्य या संघ राज्यक्षेत्र के साथ मिलाकर नए राज्य या संघ राज्यक्षेत्र का निर्माण करना है ।]"
+     ]
+    ],
+    "en": [
+     [
+      "p",
+      "Parliament may by law—"
+     ],
+     [
+      "sub",
+      "(a) form a new State by separation of territory from any State or by uniting two or more States or parts of States or by uniting any territory to a part of any State;"
+     ],
+     [
+      "sub",
+      "(b) increase the area of any State;"
+     ],
+     [
+      "sub",
+      "(c) diminish the area of any State;"
+     ],
+     [
+      "sub",
+      "(d) alter the boundaries of any State;"
+     ],
+     [
+      "sub",
+      "(e) alter the name of any State:"
+     ],
+     [
+      "p",
+      "{1}[Provided that no Bill for the purpose shall be introduced in either House of Parliament except on the recommendation of the President and unless, where the proposal contained in the Bill affects the area, boundaries or name of any of the States {2}***, the Bill has been referred by the President to the Legislature of that State for expressing its views thereon within such period as may be specified in the reference or within such further period as the President may allow and the period so specified or allowed has expired.]"
+     ],
+     [
+      "expl",
+      "{3}[Explanation I.—In this article, in clauses (a) to (e), \"State\" includes a Union territory, but in the proviso, \"State\" does not include a Union territory."
+     ],
+     [
+      "expl",
+      "Explanation II.—The power conferred on Parliament by clause (a) includes the power to form a new State or Union territory by uniting a part of any State or Union territory to any other State or Union territory.]"
+     ]
+    ]
+   },
+   "notes": {
+    "hi": [
+     "संविधान (पांचवां संशोधन) अधिनियम, 1955 की धारा 2 द्वारा (24-12-1955 से) परंतुक के स्थान पर प्रतिस्थापित ।",
+     "संविधान (सातवां संशोधन) अधिनियम, 1956 की धारा 29 और अनुसूची द्वारा (1-11-1956 से) \"पहली अनुसूची के भाग क या भाग ख में विनिर्दिष्ट\" शब्दों और अक्षरों का लोप किया गया ।",
+     "संविधान (अठारहवां संशोधन) अधिनियम, 1966 की धारा 2 द्वारा (27-8-1966 से) अंतःस्थापित ।"
+    ],
+    "en": [
+     "Subs. by the Constitution (Fifth Amendment) Act, 1955, s. 2, for the proviso (w.e.f. 24-12-1955).",
+     "The words and letters \"specified in Part A or Part B of the First Schedule\" omitted by the Constitution (Seventh Amendment) Act, 1956, s. 29 and Sch. (w.e.f. 1-11-1956).",
+     "Ins. by the Constitution (Eighteenth Amendment) Act, 1966, s. 2 (w.e.f. 27-8-1966)."
+    ]
+   },
+   "hist": [
+    "c1950",
+    "am5",
+    "sr56",
+    "am18"
+   ]
+  },
+  {
+   "id": "art-4",
+   "no": {
+    "hi": "4",
+    "en": "4"
+   },
+   "title": {
+    "hi": "पहली अनुसूची और चौथी अनुसूची के संशोधन तथा अनुपूरक, आनुषंगिक और पारिणामिक विषयों का उपबंध करने के लिए अनुच्छेद 2 और अनुच्छेद 3 के अधीन बनाई गई विधियां",
+    "en": "Laws made under articles 2 and 3 to provide for the amendment of the First and the Fourth Schedules and supplemental, incidental and consequential matters"
+   },
+   "body": {
+    "hi": [
+     [
+      "cl",
+      "(1) [[art-2|अनुच्छेद 2]] या [[art-3|अनुच्छेद 3]] में निर्दिष्ट किसी विधि में [[sch-1|पहली अनुसूची]] और चौथी अनुसूची के संशोधन के लिए ऐसे उपबंध अंतर्विष्ट होंगे जो उस विधि के उपबंधों को प्रभावी करने के लिए आवश्यक हों तथा ऐसे अनुपूरक, आनुषंगिक और पारिणामिक उपबंध भी (जिनके अंतर्गत ऐसी विधि से प्रभावित राज्य या राज्यों के संसद् में और विधान-मंडल या विधान-मंडलों में प्रतिनिधित्व के बारे में उपबंध हैं) अंतर्विष्ट हो सकेंगे जिन्हें संसद् आवश्यक समझे ।"
+     ],
+     [
+      "cl",
+      "(2) पूर्वोक्त प्रकार की कोई विधि अनुच्छेद 368 के प्रयोजनों के लिए इस संविधान का संशोधन नहीं समझी जाएगी ।"
+     ],
+     [
+      "plain",
+      "सरल अर्थ: खंड (2) के कारण नया राज्य बनाने, सीमा या नाम बदलने वाला कानून साधारण बहुमत से पास होता है और फिर भी [[sch-1|पहली अनुसूची]] बदल देता है। ऐसे सभी बदलाव [[timeline:law|टाइमलाइन]] में हरे रंग से दिखते हैं।"
+     ]
+    ],
+    "en": [
+     [
+      "cl",
+      "(1) Any law referred to in [[art-2|article 2]] or [[art-3|article 3]] shall contain such provisions for the amendment of the [[sch-1|First Schedule]] and the Fourth Schedule as may be necessary to give effect to the provisions of the law and may also contain such supplemental, incidental and consequential provisions (including provisions as to representation in Parliament and in the Legislature or Legislatures of the State or States affected by such law) as Parliament may deem necessary."
+     ],
+     [
+      "cl",
+      "(2) No such law as aforesaid shall be deemed to be an amendment of this Constitution for the purposes of article 368."
+     ],
+     [
+      "plain",
+      "In plain words: because of clause (2), a law creating a State or changing its boundary or name passes by simple majority and still changes the [[sch-1|First Schedule]]. All such changes appear in green on the [[timeline:law|timeline]]."
+     ]
+    ]
+   },
+   "hist": [
+    "c1950"
+   ]
+  }
+ ]
+}
