@@ -1,0 +1,96 @@
+{
+ "id": "preamble",
+ "kind": "preamble",
+ "source": {
+  "hi": "भारत का संविधान (द्विभाषी संस्करण), विधायी विभाग, 1 मई 2026 को यथाविद्यमान",
+  "en": "The Constitution of India (Diglot edition), Legislative Department, as on 1 May 2026"
+ },
+ "title": {
+  "hi": "उद्देशिका",
+  "en": "Preamble"
+ },
+ "body": {
+  "hi": [
+   [
+    "p",
+    "हम, भारत के लोग, भारत को एक {1}[संपूर्ण प्रभुत्व-संपन्न समाजवादी पंथनिरपेक्ष लोकतंत्रात्मक गणराज्य] बनाने के लिए, तथा उसके समस्त नागरिकों को :"
+   ],
+   [
+    "c",
+    "सामाजिक, आर्थिक और राजनैतिक न्याय,"
+   ],
+   [
+    "c",
+    "विचार, अभिव्यक्ति, विश्वास, धर्म और उपासना की स्वतंत्रता,"
+   ],
+   [
+    "c",
+    "प्रतिष्ठा और अवसर की समता"
+   ],
+   [
+    "p",
+    "प्राप्त कराने के लिए,"
+   ],
+   [
+    "p",
+    "तथा उन सब में"
+   ],
+   [
+    "c",
+    "व्यक्ति की गरिमा और {2}[राष्ट्र की एकता और अखंडता] सुनिश्चित करने वाली बंधुता"
+   ],
+   [
+    "p",
+    "बढ़ाने के लिए"
+   ],
+   [
+    "p",
+    "दृढ़संकल्प होकर अपनी इस संविधान सभा में आज तारीख 26 नवम्बर, 1949 ई० (मिति मार्गशीर्ष शुक्ला सप्तमी, संवत् दो हजार छह विक्रमी) को एतद्द्वारा इस संविधान को अंगीकृत, अधिनियमित और आत्मार्पित करते हैं ।"
+   ]
+  ],
+  "en": [
+   [
+    "p",
+    "WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a {1}[SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC] and to secure to all its citizens:"
+   ],
+   [
+    "c",
+    "JUSTICE, social, economic and political;"
+   ],
+   [
+    "c",
+    "LIBERTY of thought, expression, belief, faith and worship;"
+   ],
+   [
+    "c",
+    "EQUALITY of status and of opportunity;"
+   ],
+   [
+    "p",
+    "and to promote among them all"
+   ],
+   [
+    "c",
+    "FRATERNITY assuring the dignity of the individual and the {2}[unity and integrity of the Nation];"
+   ],
+   [
+    "p",
+    "IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION."
+   ]
+  ]
+ },
+ "notes": {
+  "hi": [
+   "संविधान (बयालीसवां संशोधन) अधिनियम, 1976 की धारा 2 द्वारा (3-1-1977 से) \"प्रभुत्व-संपन्न लोकतंत्रात्मक गणराज्य\" के स्थान पर प्रतिस्थापित ।",
+   "संविधान (बयालीसवां संशोधन) अधिनियम, 1976 की धारा 2 द्वारा (3-1-1977 से) \"राष्ट्र की एकता\" के स्थान पर प्रतिस्थापित ।"
+  ],
+  "en": [
+   "Subs. by the Constitution (Forty-second Amendment) Act, 1976, s. 2, for \"SOVEREIGN DEMOCRATIC REPUBLIC\" (w.e.f. 3-1-1977).",
+   "Subs. by s. 2, ibid., for \"Unity of the Nation\" (w.e.f. 3-1-1977)."
+  ]
+ },
+ "hist": [
+  "c1950",
+  "am42"
+ ]
+}
